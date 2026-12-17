@@ -2,8 +2,10 @@
 import requests
 import os
 
-BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
-
+BASE_URL = os.getenv(
+    "API_BASE_URL",
+    f"http://127.0.0.1:{os.getenv('PORT', '8000')}"
+)
 
 # Tool 1: Get one tower's status
 def get_tower_status(tower_id):
